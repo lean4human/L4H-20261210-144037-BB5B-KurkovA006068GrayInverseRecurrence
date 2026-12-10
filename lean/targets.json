@@ -24,6 +24,30 @@
           "value": "该递推将逆格雷码的计算化为翻转次高位、清除最高位后求较小输入的逆格雷码，再加回最高位对应的二的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two clauses include the input zero. At n = 1 the toggle fixes the input, the leading power is one and the inner sequence argument is zero. Both arguments to the highest-power function are positive.",
+        "correspondence": {
+          "conclusion": "The conclusion is the conjunction of forward Gray applied to the inverse sequence equaling the input, the zero value of the sequence and the positive highest-bit equality.",
+          "correspondence": "A053645(A063946(n)) is A063946(n) minus its own leading power of two. The additive term outside the recursive call is the leading power of the original n, as specified by A053644(n).",
+          "definitions": "The target uses natural-number XOR and floor division by two for the forward Gray map and Hanna’s recursive inverse sequence. The most significant power of two and the second-bit toggle implement A053644 and A063946 on the required inputs.",
+          "hypotheses": "The encoding identity ranges over all naturals. The recurrence is guarded by 0 < n. The second-bit toggle preserves the leading bit on n ≥ 2 and fixes 1, so both highest-power arguments in that recurrence are positive.",
+          "reviewer": "site-review-pkUw29prYh1ck08_DbV96gRczIcdSGdc9PmsBaR8hlI",
+          "scope": "Kurkov’s recorded question consists of the recurrence and its zero boundary. The target also formalizes the encoding identity already recorded for A006068. The fixed TrureTuring result proves all three conjuncts.",
+          "source_statement": "The OEIS A006068 NAME and Hanna’s 2012 FORMULA line supply the encoding identity. Kurkov’s FORMULA line of 9 September 2023 contains the positive recurrence together with the value at zero."
+        },
+        "dependencies": "Mathlib supplies natural-number XOR, division, subtraction and natural logarithm. The separate solution uses the fixed TrureTuring theorem through the matching recursive definition of A006068.",
+        "domains": "All functions in the target map natural numbers to natural numbers. Positive integers in the OEIS conjecture correspond exactly to naturals under 0 < n in Lean.",
+        "evidence": {
+          "audit_sha256": "ad8f647f611a853ccaafea216d2f81094ca3d26621b5f44ff41ef7a9832f72bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "441ddb643641a2cfef650d662b68bb33f1d3aa52503292d5cb8fd30ea4394338"
+        },
+        "nonvacuity": "The all-natural domain contains zero, and the guarded natural domain contains one and every larger natural. The XOR recursion independently fixes a on this entire domain.",
+        "preparer": "site-publication-46bb924d492c32ccc20fe62473294304712d5a09",
+        "reviewer": "site-review-pkUw29prYh1ck08_DbV96gRczIcdSGdc9PmsBaR8hlI",
+        "source_sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3",
+        "target_digest": "1644bad8669de1ccba8cf05f6d21941b25fc8cd964333d64bea14e6017064ad1"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "46bb924d492c32ccc20fe62473294304712d5a09",
         "sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1644bad8669de1ccba8cf05f6d21941b25fc8cd964333d64bea14e6017064ad1"
     }
   }
