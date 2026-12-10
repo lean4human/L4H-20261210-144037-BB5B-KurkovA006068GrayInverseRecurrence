@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-144037-BB5B-KurkovA006068GrayInverseRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be the sequence A006068 given by the XOR recursion below. Show that $g(a(n))=n$ for every $n\\in\\mathbb{N}$ and that $a(0)=0$. Kurkov’s conjecture is that for every positive integer $n$,\n$$\na(n)=a\\bigl(c(n)-m(c(n))\\bigr)+m(n).\n$$",
+          "title": "Kurkov’s highest-bit recurrence conjecture for inverse Gray code (OEIS A006068)",
+          "value": "The recurrence computes inverse Gray code by flipping the second bit, clearing the leading bit, and adding back the leading power of two."
+        },
+        "zh": {
+          "statement": "设 $a$ 为下述异或递归给出的数列 A006068。证明对每个 $n\\in\\mathbb{N}$ 都有 $g(a(n))=n$，且 $a(0)=0$。Kurkov 猜想对每个正整数 $n$ 都有\n$$\na(n)=a\\bigl(c(n)-m(c(n))\\bigr)+m(n).\n$$",
+          "title": "Kurkov 的逆格雷码最高位递推猜想（OEIS A006068）",
+          "value": "该递推将逆格雷码的计算化为翻转次高位、清除最高位后求较小输入的逆格雷码，再加回最高位对应的二的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A006068, FORMULA (%F), the conjecture signed by Mikhail Kurkov on 9 September 2023.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane is listed as the author of the OEIS entry. Paul D. Hanna supplied the XOR formula and stated the inverse identity in the FORMULA field. Mikhail Kurkov proposed the highest-bit recurrence. The fixed TrureTuring theorem proves the inverse identity, the initialization, and the full recurrence on positive natural inputs.",
+        "revision": "46bb924d492c32ccc20fe62473294304712d5a09",
+        "sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3"
+      },
+      "state": "preparing",
+      "target_digest": "1644bad8669de1ccba8cf05f6d21941b25fc8cd964333d64bea14e6017064ad1"
+    }
+  }
 }
