@@ -11,8 +11,8 @@ private theorem kurkovA006068Inverse_eq (n : ℕ) : kurkovA006068Inverse n = a n
   | h n ih =>
     by_cases hn : n = 0
     · subst n
-      rw [kurkovA006068Inverse, a] <;> simp only [dif_pos rfl]
-    · rw [kurkovA006068Inverse, a] <;> simp only [dif_neg hn] <;>
+      rw [kurkovA006068Inverse, a] <;> simp
+    · rw [kurkovA006068Inverse, a] <;> simp only [dite_eq_right hn] <;>
         rw [ih (n / 2) (Nat.div_lt_self (Nat.pos_of_ne_zero hn) (by decide))]
 
 theorem wishpool_solution : wishpool_target_prop := by
