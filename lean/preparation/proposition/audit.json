@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero Hanna’s recursion returns zero and the forward Gray map evaluates to zero XOR zero, so the universal identity includes zero.",
+      "clause": "encoding-identity",
+      "conclusion": "The equality applies the forward Gray map after a and returns n, exactly the orientation in the OEIS NAME and Hanna’s explicit encoding formula.",
+      "definitions": "The forward Gray encoding is x XOR floor(x/2). The inverse sequence a is specified independently using Hanna’s finite XOR expansion in recursive form.",
+      "dependencies": "In the target, natural-number division by two gives the floor quotient and Mathlib’s natural XOR gives the binary encoding operator.",
+      "hypotheses": "The identity is unconditional for natural inputs. The branch at zero is part of the sequence definition and the positive guard belongs to the later recurrence.",
+      "nonvacuity": "This clause imposes an identity on the independently defined recursion at every natural input, including zero and all positive inputs.",
+      "quantifiers": "The frozen universal quantifier ranges over every natural number, matching A006068 as the inverse sequence on the nonnegative integers.",
+      "scope_and_credit": "The OEIS NAME, Landman’s comment and Hanna’s 2012 formula record this inverse property. TrureTuring result includes this direction as its first conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause explicitly handles n = 0. At the first positive input n = 1 the recurrence also refers to a(0) after clearing the leading bit.",
+      "clause": "zero-initialization",
+      "conclusion": "The frozen equality fixes a at the natural input zero to the natural value zero, which is the initialization written in Kurkov’s line.",
+      "definitions": "The if branch with n equal to zero returns zero in the recursive definition of a. The same function appears in all three conjuncts.",
+      "dependencies": "The equality follows from the zero branch of the frozen recursive definition and is the second conjunct of the fixed TrureTuring theorem.",
+      "hypotheses": "The zero equality is asserted unconditionally as its own conjunct, outside the positive guard of the recurrence.",
+      "nonvacuity": "The zero input is an actual natural-number argument and its equality is asserted directly, with no premises required.",
+      "quantifiers": "This is a closed equality about the single input zero. In the OEIS entry it accompanies the positively guarded recurrence.",
+      "scope_and_credit": "Kurkov includes the zero initialization in the 2023 FORMULA line. It agrees with the start of A006068 and the frozen XOR recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the inner argument is 1 minus 1, giving a(0) + 1. At n = 0 the recurrence is outside its guard, and the first two conjuncts account for that input.",
+      "clause": "positive-highest-bit-recurrence",
+      "conclusion": "The right side applies a after toggling the second bit and subtracting the leading power of the toggled input. It then adds the leading power of n outside the call to a.",
+      "definitions": "The toggle uses XOR at bit index Nat.log 2 n minus one and fixes zero and one. For a positive input, the highest power is 2 raised to Nat.log 2 of that input.",
+      "dependencies": "The construction uses natural XOR, floor base-two logarithm, exponentiation, subtraction and addition. The subtraction is nonnegative because the leading power is at most the toggled input.",
+      "hypotheses": "For n > 0 both n and its toggle are positive. The toggle fixes one and leaves the leading bit unchanged for each larger input, so both evaluations of m are in its specified domain.",
+      "nonvacuity": "Every positive natural number satisfies the guard. Clearing the leading bit of the toggled input yields a natural smaller than that leading power and hence smaller than n.",
+      "quantifiers": "The variable n ranges over natural numbers with 0 < n. This is exactly the positive integer range of the signed OEIS conjecture.",
+      "scope_and_credit": "The equality is Kurkov’s 9 September 2023 conjecture. A053645, A063946 and A053644 specify its component functions, and the fixed TrureTuring theorem proves the full positively guarded equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "441ddb643641a2cfef650d662b68bb33f1d3aa52503292d5cb8fd30ea4394338",
+  "repository": "lean4human/L4H-20261210-144037-BB5B-KurkovA006068GrayInverseRecurrence",
+  "reviewer_operation": "site-review-pkUw29prYh1ck08_DbV96gRczIcdSGdc9PmsBaR8hlI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A006068 NAME at line 131 and Hanna’s FORMULA at line 274 give the encoding identity, which is the first frozen conjunct. Kurkov’s signed FORMULA line at 284 asks for one equality on every positive n and includes a(0) = 0. These are the third and second conjuncts respectively. The README contains all three obligations in Original statement and defines XOR, g, a, m and c in Definitions and assumptions. Hanna’s 2002 formula at line 272 specifies a and the links in line 284 identify A053644, A053645 and A063946. Landman’s reverse composition at line 202 is an established property. The archived entry and the fixed TrureTuring problem statement contain one conjecture in this scope.",
+  "source_digest": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3",
+  "target_id": "proposition"
+}

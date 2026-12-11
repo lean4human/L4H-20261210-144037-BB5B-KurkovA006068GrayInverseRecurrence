@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that $g(a(n))=n$ for every $n\\in\\mathbb{N}$",
+      "id": "encoding-identity",
+      "lean_fragment": "(∀ n : ℕ, kurkovA006068Gray (kurkovA006068Inverse n) = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $g(a(n))=n$ for every $n\\in\\mathbb{N}$ and that $a(0)=0$.",
+      "id": "zero-initialization",
+      "lean_fragment": "kurkovA006068Inverse 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kurkov’s conjecture is that for every positive integer $n$,\n$$\na(n)=a\\bigl(c(n)-m(c(n))\\bigr)+m(n).\n$$",
+      "id": "positive-highest-bit-recurrence",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      kurkovA006068Inverse n =\n        kurkovA006068Inverse (kurkovA006068Toggle n - kurkovA006068Msb (kurkovA006068Toggle n)) +\n          kurkovA006068Msb n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46bb924d492c32ccc20fe62473294304712d5a09",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target expresses the encoding identity for every natural number, the zero value and the highest-bit recurrence for every positive natural number, using one independent XOR definition of A006068.",
+      "credit": "N. J. A. Sloane is the OEIS entry author. Howard A. Landman recorded both inverse identities. Paul D. Hanna gave the XOR formula and the encoding identity. Mikhail Kurkov proposed the highest-bit recurrence on 9 September 2023. TrureTuring formalized the three target clauses.",
+      "motivation": "The A006068 conjecture asks whether inverse Gray code can be computed by toggling the second bit from the left, clearing the leading bit and adding back the leading power of two.",
+      "statement": "Let $a$ be the sequence A006068 given by the XOR recursion below. Show that $g(a(n))=n$ for every $n\\in\\mathbb{N}$ and that $a(0)=0$. Kurkov’s conjecture is that for every positive integer $n$,\n$$\na(n)=a\\bigl(c(n)-m(c(n))\\bigr)+m(n).\n$$",
+      "title": "Kurkov’s highest-bit recurrence conjecture for inverse Gray code (OEIS A006068)"
+    },
+    "zh": {
+      "contribution": "冻结命题用独立的异或递归定义数列，陈述全体自然数上的编码恒等式、零初值及全体正自然数上的最高位递推。",
+      "credit": "N. J. A. Sloane 是 OEIS 条目署名作者。Howard A. Landman 记录了两个方向的逆恒等式。Paul D. Hanna 给出异或公式与编码恒等式。Mikhail Kurkov 于 2023 年 9 月 9 日提出最高位递推。TrureTuring 形式化了冻结命题的三个合取项。",
+      "motivation": "这条 OEIS A006068 猜想询问，是否能通过翻转次高位、清除最高位并加回相应的二的幂来计算逆格雷码。",
+      "statement": "设 $a$ 为下述异或递归给出的数列 A006068。证明对每个 $n\\in\\mathbb{N}$ 都有 $g(a(n))=n$，且 $a(0)=0$。Kurkov 猜想对每个正整数 $n$ 都有\n$$\na(n)=a\\bigl(c(n)-m(c(n))\\bigr)+m(n).\n$$",
+      "title": "Kurkov 的逆格雷码最高位递推猜想（OEIS A006068）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-144037-BB5B-KurkovA006068GrayInverseRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first two clauses include the input zero. At n = 1 the toggle fixes the input, the leading power is one and the inner sequence argument is zero. Both arguments to the highest-power function are positive.",
+    "correspondence": {
+      "conclusion": "The conclusion is the conjunction of forward Gray applied to the inverse sequence equaling the input, the zero value of the sequence and the positive highest-bit equality.",
+      "correspondence": "A053645(A063946(n)) is A063946(n) minus its own leading power of two. The additive term outside the recursive call is the leading power of the original n, as specified by A053644(n).",
+      "definitions": "The target uses natural-number XOR and floor division by two for the forward Gray map and Hanna’s recursive inverse sequence. The most significant power of two and the second-bit toggle implement A053644 and A063946 on the required inputs.",
+      "hypotheses": "The encoding identity ranges over all naturals. The recurrence is guarded by 0 < n. The second-bit toggle preserves the leading bit on n ≥ 2 and fixes 1, so both highest-power arguments in that recurrence are positive.",
+      "reviewer": "site-review-pkUw29prYh1ck08_DbV96gRczIcdSGdc9PmsBaR8hlI",
+      "scope": "Kurkov’s recorded question consists of the recurrence and its zero boundary. The target also formalizes the encoding identity already recorded for A006068. The fixed TrureTuring result proves all three conjuncts.",
+      "source_statement": "The OEIS A006068 NAME and Hanna’s 2012 FORMULA line supply the encoding identity. Kurkov’s FORMULA line of 9 September 2023 contains the positive recurrence together with the value at zero."
+    },
+    "dependencies": "Mathlib supplies natural-number XOR, division, subtraction and natural logarithm. The separate solution uses the fixed TrureTuring theorem through the matching recursive definition of A006068.",
+    "domains": "All functions in the target map natural numbers to natural numbers. Positive integers in the OEIS conjecture correspond exactly to naturals under 0 < n in Lean.",
+    "nonvacuity": "The all-natural domain contains zero, and the guarded natural domain contains one and every larger natural. The XOR recursion independently fixes a on this entire domain.",
+    "preparer": "site-publication-46bb924d492c32ccc20fe62473294304712d5a09",
+    "reviewer": "site-review-pkUw29prYh1ck08_DbV96gRczIcdSGdc9PmsBaR8hlI",
+    "source_sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3",
+    "target_digest": "1644bad8669de1ccba8cf05f6d21941b25fc8cd964333d64bea14e6017064ad1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A006068, FORMULA (%F), the conjecture signed by Mikhail Kurkov on 9 September 2023.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane is listed as the author of the OEIS entry. Paul D. Hanna supplied the XOR formula and stated the inverse identity in the FORMULA field. Mikhail Kurkov proposed the highest-bit recurrence. The fixed TrureTuring theorem proves the inverse identity, the initialization, and the full recurrence on positive natural inputs.",
+    "revision": "46bb924d492c32ccc20fe62473294304712d5a09",
+    "sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3"
+  },
+  "source_digest": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3",
+  "sources": {
+    "README.md": {
+      "sha256": "fe5da9bc989e4e89c1100741476806be1d41bc10e5ee1de3149209038ee59da3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Forward binary-reflected Gray encoding. -/\ndef kurkovA006068Gray (n : ℕ) : ℕ := n ^^^ (n / 2)\n\n/-- A006068, using Hanna's recursive form of the XOR formula. -/\ndef kurkovA006068Inverse (n : ℕ) : ℕ :=\n  if h : n = 0 then 0 else n ^^^ kurkovA006068Inverse (n / 2)\ntermination_by n\ndecreasing_by exact Nat.div_lt_self (Nat.pos_of_ne_zero h) (by decide)\n\n/-- A053644 on positive inputs. -/\ndef kurkovA006068Msb (n : ℕ) : ℕ := 2 ^ Nat.log 2 n\n\n/-- A063946, which flips the second bit from the left when it exists. -/\ndef kurkovA006068Toggle (n : ℕ) : ℕ :=\n  if n < 2 then n else n ^^^ 2 ^ (Nat.log 2 n - 1)\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, kurkovA006068Gray (kurkovA006068Inverse n) = n) ∧\n    kurkovA006068Inverse 0 = 0 ∧\n    ∀ n : ℕ, 0 < n →\n      kurkovA006068Inverse n =\n        kurkovA006068Inverse (kurkovA006068Toggle n - kurkovA006068Msb (kurkovA006068Toggle n)) +\n          kurkovA006068Msb n\n",
+    "state": "preparing",
+    "target_digest": "1644bad8669de1ccba8cf05f6d21941b25fc8cd964333d64bea14e6017064ad1"
+  },
+  "target_id": "proposition"
+}
